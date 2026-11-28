@@ -268,3 +268,9 @@ tr.flag td { background: var(--warn-soft); }
   .hero h1 { font-size: 24px; }
   .topbar .crumb { display: none; }
 }
+
+/* Franja de contacto al pie de cada demo */
+.contacto-demo { margin: 40px 0 10px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--accent-soft); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.contacto-demo b { display: block; font-size: 17px; }
+.contacto-demo span { color: var(--ink-3); font-size: 14px; }
