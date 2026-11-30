@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel MAZ IA · uso de clientes</title>
+<link rel="icon" type="image/svg+xml" href="../marca/maz-icono.svg">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .login { max-width: 380px; margin: 70px auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .login h1 { font-size: 20px; margin-bottom: 6px; }
+  .login p { color: var(--ink-2); font-size: 14px; margin: 0 0 16px; }
+  .login input[type=password] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  .login label.chk { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); margin: 12px 0 16px; }
+  .login .btn { width: 100%; justify-content: center; }
+  .err { color: var(--bad); font-size: 14px; min-height: 20px; margin-top: 10px; }
+  .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 18px; }
+  .cab h1 { font-size: 24px; }
+  .cab .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .cab .row label { display: inline; margin: 0; color: var(--ink-3); font-size: 14px; }
+  .cab .row select { width: auto; }
+  select { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .kpi span { display: block; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .kpi b { display: block; font-size: 26px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kpi small { color: var(--ink-3); font-size: 13px; }
+  .aviso { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; margin-bottom: 16px; }
+  .tabla { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { color: var(--ink-3); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; background: var(--panel-2); }
+  tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); } .chip.prueba { background: var(--accent-soft); color: var(--accent-2); }
+  .chip.baja { background: var(--panel-2); color: var(--ink-3); }
+  .uso { min-width: 220px; }
+  .barra { height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+  .barra i { display: block; height: 100%; background: var(--accent-2); }
+  .barra i.alto { background: var(--warn); } .barra i.tope { background: var(--bad); }
+  .uso small { color: var(--ink-3); }
+  .vacio { padding: 30px; text-align: center; color: var(--ink-3); }
+  .notas { margin-top: 22px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .nota { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 14px; color: var(--ink-2); }
+  .nota h3 { font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+  .nota code { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+  .nota ul { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><svg class="brand-logo" viewBox="-6 -6 341 80" role="img" aria-label="MAZ Soluciones Inteligentes"><g fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path class="lg-ink" d="M0 60 V0 L20 34 L40 0 V60 M52 60 L72 0 L92 60 M59.5 40 H84.5"/><path class="lg-acc" d="M104 0 H144 L104 60 H150"/></g><path class="lg-acc-f" d="M148 49 L163 60 L148 71 Z"/><line class="lg-div" x1="180" y1="-2" x2="180" y2="62" stroke-width="1.5"/><text class="lg-txt" x="198" y="25" font-size="21" font-weight="650">Soluciones</text><text class="lg-txt" x="198" y="53" font-size="21" font-weight="650">Inteligentes</text></svg></a>
+  <span class="crumb">/ Panel MAZ IA</span>
+  <span class="spacer"></span>
+  <button class="btn ghost small" id="salir" hidden>Salir</button>
+</header>
+
+<main class="wrap">
+  <form class="login" id="f-login">
+    <h1>Panel privado</h1>
+    <p>Uso y consumo de IA de cada cliente. Solo para Matías.</p>
+    <input type="password" id="clave" placeholder="Clave del panel" autocomplete="current-password" required>
+    <label class="chk"><input type="checkbox" id="recordar"> Recordar en esta compu</label>
+    <button class="btn" type="submit">Entrar</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="cab">
+      <h1>Uso de IA por cliente</h1>
+      <div class="row"><label for="mes" class="small">Mes</label><select id="mes"></select>
+        <button class="btn ghost small" id="actualizar" type="button">Actualizar</button></div>
+    </div>
+    <div class="aviso" id="sin-ia" hidden>La IA todavía no está activada: falta cargar tu API key en Cloudflare
+      (Workers &amp; Pages → maz-ia → Settings → Variables and Secrets → Secret <b>OPENAI_API_KEY</b>).
+      Hasta entonces solo responden los clientes en modo prueba.</div>
+    <div class="kpis">
+      <div class="kpi"><span>Clientes que pagan</span><b id="k-activos">–</b><small>activos y fuera de modo prueba</small></div>
+      <div class="kpi"><span>Cobrás este mes</span><b id="k-cobro">–</b><small>abonos + bloques extra</small></div>
+      <div class="kpi"><span>Te cuesta la IA</span><b id="k-costo">–</b><small>lo que te cobra OpenAI</small></div>
+      <div class="kpi"><span>Operaciones</span><b id="k-ops">–</b><small>todas las de este mes</small></div>
+    </div>
+    <div class="tabla"><table>
+      <thead><tr><th>Cliente</th><th>Plan</th><th>Estado</th><th class="uso">Operaciones del mes</th>
+        <th class="n">Costo IA</th><th class="n">Le cobrás</th><th class="n">Tokens (entrada / salida)</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table></div>
+
+    <div class="notas">
+      <div class="nota"><h3>Clientes con IA propia</h3>No pasan por MAZ IA, así que no aparecen acá:
+        <ul><li><b>FL Imports (Franco)</b>: usa y paga su propia API key de OpenAI.</li></ul></div>
+      <div class="nota"><h3>Cómo leer la barra</h3>Azul: uso normal · <span style="color:var(--warn)">naranja</span>: pasó el 80% (avisale) ·
+        <span style="color:var(--bad)">rojo</span>: llegó al tope (la IA está pausada hasta el 1°, salvo que compre un bloque extra de 500 por $ 15.000).</div>
+      <div class="nota"><h3>Cambios (en la Terminal, carpeta ia-proxy)</h3>
+        <code>python3 herramientas/clientes.py nuevo NOMBRE Estándar</code><br>
+        <code>… extra NOMBRE</code> · <code>… plan NOMBRE Pro</code> · <code>… real NOMBRE</code> · <code>… baja NOMBRE</code><br>
+        O pedíselo a Claude.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const API = (location.hostname === 'localhost' && new URLSearchParams(location.search).get('api')) || 'https://ia.mazsoluciones.com.ar/admin/resumen';
+const $ = (id) => document.getElementById(id);
+const pesos = (n) => '$ ' + Math.round(n).toLocaleString('es-AR');
+const usd = (n) => 'US$ ' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: n < 1 ? 4 : 2 });
+const nmes = (m) => { const [a, b] = m.split('-'); return new Date(a, b - 1, 1).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' }); };
+let clave = localStorage.getItem('maz-panel') || sessionStorage.getItem('maz-panel') || '';
+
+function el(tag, txt, cls) { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+
+async function cargar(mes) {
+  const r = await fetch(API + (mes ? '?mes=' + encodeURIComponent(mes) : ''), { headers: { authorization: 'Bearer ' + clave } });
+  if (r.status === 401) throw new Error('Clave incorrecta.');
+  if (!r.ok) throw new Error('No se pudo cargar (' + r.status + '). Probá de nuevo.');
+  return r.json();
+}
+
+function pintar(d) {
+  $('f-login').hidden = true; $('panel').hidden = false; $('salir').hidden = false;
+  $('sin-ia').hidden = d.ia_activada;
+  const sel = $('mes'); sel.innerHTML = '';
+  d.meses.forEach((m) => { const o = el('option', nmes(m)); o.value = m; o.selected = m === d.mes; sel.append(o); });
+  $('k-activos').textContent = d.totales.activos;
+  $('k-cobro').textContent = pesos(d.totales.cobro_ars);
+  $('k-costo').textContent = usd(d.totales.costo_usd);
+  $('k-ops').textContent = d.totales.operaciones.toLocaleString('es-AR');
+  const tb = $('filas'); tb.innerHTML = '';
+  if (!d.clientes.length) { const tr = el('tr'); const td = el('td', 'Todavía no hay clientes en MAZ IA.', 'vacio'); td.colSpan = 7; tr.append(td); tb.append(tr); return; }
+  for (const c of d.clientes) {
+    const tr = el('tr');
+    tr.append(el('td', c.nombre), el('td', c.plan + (c.extra ? ` + ${c.extra / 500} bloque(s)` : '')));
+    const est = el('td'); est.append(!c.activo ? el('span', 'Baja', 'chip baja') : c.prueba ? el('span', 'Modo prueba', 'chip prueba') : el('span', 'Activo', 'chip ok')); tr.append(est);
+    const uso = el('td', null, 'uso');
+    uso.append(el('span', `${c.operaciones.toLocaleString('es-AR')} de ${c.disponibles.toLocaleString('es-AR')} `), el('small', `(${c.porcentaje}%)`));
+    const b = el('div', null, 'barra'), i = el('i', null, c.porcentaje >= 100 ? 'tope' : c.porcentaje >= 80 ? 'alto' : '');
+    i.style.width = Math.min(100, c.porcentaje) + '%'; b.append(i); uso.append(b); tr.append(uso);
+    tr.append(el('td', usd(c.costo_usd), 'n'), el('td', c.cobro_ars ? pesos(c.cobro_ars) : '—', 'n'),
+              el('td', `${c.tokens_in.toLocaleString('es-AR')} / ${c.tokens_out.toLocaleString('es-AR')}`, 'n'));
+    tb.append(tr);
+  }
+}
+
+async function entrar(mes) {
+  try { pintar(await cargar(mes)); $('err').textContent = ''; }
+  catch (e) { $('err').textContent = e.message; $('f-login').hidden = false; $('panel').hidden = true; $('salir').hidden = true; }
+}
+
+$('f-login').addEventListener('submit', async (e) => {
+  e.preventDefault(); clave = $('clave').value;
+  localStorage.removeItem('maz-panel'); sessionStorage.removeItem('maz-panel');
+  ($('recordar').checked ? localStorage : sessionStorage).setItem('maz-panel', clave);
+  await entrar();
+});
+$('mes').addEventListener('change', (e) => entrar(e.target.value));
+$('actualizar').addEventListener('click', () => entrar($('mes').value));
+$('salir').addEventListener('click', () => { localStorage.removeItem('maz-panel'); sessionStorage.removeItem('maz-panel'); clave = ''; location.reload(); });
+if (clave) entrar();
+</script>
+</body>
+</html>
