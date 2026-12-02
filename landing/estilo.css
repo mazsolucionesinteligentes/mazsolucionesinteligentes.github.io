@@ -441,3 +441,29 @@ section.precios::before{background:radial-gradient(380px 300px at 85% 20%,rgba(1
 .pie-iconos a:hover{background:#fff;color:#12233c;border-color:#fff}
 .pie p{color:#aebcd2}
 @media (max-width:560px){.pie{justify-content:center;text-align:center}.pie-der{justify-content:center}}
+/* pie como banner flotante, separado del borde de abajo */
+.pie{max-width:1180px;margin:clamp(48px,6vw,80px) auto clamp(18px,3vw,32px);width:calc(100% - 2*clamp(14px,3vw,32px));
+  padding:clamp(24px,3vw,36px) clamp(22px,3.5vw,44px);border-radius:28px;border:1px solid rgba(255,255,255,.16);
+  position:relative;overflow:hidden;
+  background:radial-gradient(420px 260px at 92% 0%,rgba(143,200,245,.28),transparent 70%),radial-gradient(360px 240px at 0% 100%,rgba(242,119,12,.16),transparent 70%),linear-gradient(135deg,#1b3254,#22426c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px -30px rgba(0,0,0,.7)}
+.pie::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.pie>*{position:relative}
+.pie-izq{display:flex;flex-direction:column;gap:8px}
+.pie img{height:32px;width:auto;align-self:flex-start}
+.pie .pie-lema{color:#dbe6f5;font-size:15px}
+.pie p{color:#c3d0e2}
+@media (max-width:560px){.pie-izq{align-items:center}.pie img{align-self:center}}
+/* banner "Empezá a crear con nosotros": de borde a borde, con la pared de pantallas de fondo */
+.crear{position:relative;width:100%;margin-top:clamp(56px,7vw,100px);min-height:clamp(360px,36vw,500px);display:grid;place-items:center;
+  text-align:center;padding:clamp(56px,7vw,96px) clamp(18px,4vw,48px);overflow:hidden;
+  background:linear-gradient(180deg,#12233c 0%,rgba(18,35,60,.55) 22%,rgba(18,35,60,.55) 78%,#12233c 100%),
+             radial-gradient(60% 70% at 50% 50%,rgba(18,35,60,.88),rgba(18,35,60,.35) 75%),
+             url(img/banner-crear.webp) center/cover no-repeat}
+.crear-txt{position:relative;max-width:720px}
+.crear h2{font:400 clamp(40px,5.4vw,72px)/1.02 var(--serif);color:#fff;letter-spacing:-.025em;margin:0 0 16px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.crear em{color:var(--acento)}
+.crear p{font-size:19px;color:#e3ebf6;margin:0 0 30px}
+.pie{margin-top:clamp(28px,4vw,48px)}
