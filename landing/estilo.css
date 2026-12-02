@@ -290,3 +290,126 @@ main section.hero::before{content:"";position:absolute;inset:0;pointer-events:no
   .hero-disp img{width:112%;margin:0 -6%}
   .hero-f1{left:0;top:-2%}.hero-f2{left:auto;right:0;bottom:4%}
 }
+
+/* ===== Liquid glass (02/12): cajas de vidrio translúcido en vez de azul sólido ===== */
+.testi,.plan,.tarjeta-pasos,.abonos,.caja,.tres div,.dudas-plan,.abono{
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 55%,rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 50px -30px rgba(0,0,0,.7);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.abono{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.abono:first-child{background:linear-gradient(160deg,rgba(143,188,240,.22),rgba(143,188,240,.08));border-color:rgba(143,188,240,.6)}
+.plan.destacado{border:1.5px solid rgba(143,188,240,.75);background:linear-gradient(160deg,rgba(143,188,240,.18),rgba(255,255,255,.04))}
+/* luces de color detrás del vidrio */
+section.precios,section.clientes,section.servicios{position:relative}
+section.precios::before,section.clientes::before,section.servicios::before{content:"";position:absolute;z-index:-1;inset:10% 5%;pointer-events:none;
+  background:radial-gradient(380px 300px at 15% 30%,rgba(63,127,208,.35),transparent 70%),radial-gradient(360px 280px at 85% 70%,rgba(123,92,214,.25),transparent 70%);filter:blur(10px)}
+main{position:relative;z-index:0;overflow-x:clip}
+
+/* ===== Servicios: 7 tarjetas. Referencia: placas de vidrio sobre un fondo de color difuminado con humo oscuro ===== */
+section.servicios{margin-top:clamp(72px,8vw,110px)}
+.servicios .titulo,.servicios .sub{text-align:center}
+.servicios .sub{max-width:560px;margin:0 auto 40px;color:var(--gris)}
+.servs{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.serv{--c:#3f7fd0;flex:0 0 calc(25% - 14px);min-width:0;aspect-ratio:1/1.08;position:relative;overflow:hidden;isolation:isolate;
+  display:flex;padding:14px;border-radius:30px;text-decoration:none;color:#fff;
+  background:
+    radial-gradient(60% 45% at 78% 30%,rgba(6,8,14,.85),transparent 70%),
+    radial-gradient(45% 60% at 30% 85%,rgba(6,8,14,.7),transparent 70%),
+    radial-gradient(80% 70% at 10% 10%,color-mix(in srgb,var(--c) 70%,#fff),transparent 70%),
+    linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.8);transition:transform .3s ease,box-shadow .3s ease}
+.serv::after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(0,0,0,.35) 45%,transparent 55%,rgba(0,0,0,.3) 70%,transparent 80%);filter:blur(18px)}
+.serv-vidrio{flex:1;display:flex;flex-direction:column;padding:18px 18px 16px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 50%,rgba(255,255,255,.1));
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 22px rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+.serv:hover,.serv.elegida{transform:translateY(-5px);box-shadow:0 36px 60px -30px color-mix(in srgb,var(--c) 70%,#000)}
+.serv-top{display:flex;align-items:center;gap:12px}
+.serv-ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
+  border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 0 0 4px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.5)}
+.serv-etq{font-size:14px;color:rgba(255,255,255,.88)}
+.serv b{font:300 clamp(24px,2.2vw,30px)/1.1 var(--sans);letter-spacing:-.025em;margin:auto 0 10px}
+.serv-txt{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.85);font-weight:400}
+.serv-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.serv-pie small{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.serv-ir{font-size:13.5px;font-weight:600;white-space:nowrap}
+.c1{--c:#2f6fd0}.c2{--c:#0f9b84}.c3{--c:#6f4fd6}.c4{--c:#e8792a}.c5{--c:#d9483f}.c6{--c:#1796c2}.c7{--c:#c2427f}
+@media (max-width:1100px){.serv{flex-basis:calc(33.333% - 12px)}}
+@media (max-width:760px){.serv{flex-basis:calc(50% - 9px);aspect-ratio:auto;min-height:250px}}
+@media (max-width:480px){.serv{flex-basis:100%}}
+
+/* ===== Imágenes intercambiadas: celulares en el banner, notebook en la franja ===== */
+.hero-disp{display:flex;justify-content:center}
+.hero-disp img{width:min(500px,100%);margin:0}
+.hero-f1{top:16%;left:0}
+.hero-f2{bottom:22%;left:auto;right:0}
+.gancho-tel img{width:122%;max-width:none;margin:0 -22% -70px 0}
+.gancho .flota-1{top:4%;left:-4%}
+.gancho .flota-2{bottom:16%;right:auto;left:30%}
+@media (max-width:900px){
+  .hero-disp img{width:min(360px,92%);margin:0 auto}
+  .hero-f1{left:0;top:6%}.hero-f2{right:0;bottom:18%}
+  .gancho-tel img{width:112%;margin:10px -6% -50px}
+  .gancho .flota-2{left:auto;right:0}
+}
+.serv-vidrio{min-width:0;overflow:hidden}
+.serv-pie{flex-wrap:wrap;row-gap:4px}
+.serv-txt,.gancho-lista li,.testi small,.sub,.bajada{text-wrap:balance}
+
+/* ===== Color complementario: ámbar (opuesto al azul marino) para cortar lo monótono ===== */
+:root{--acento:#f2770c;--acento2:#f2770c}
+.busca-sec{color:var(--acento)}
+.busca-pill svg{color:var(--acento)}
+.busca-pill i{background:var(--acento)}
+.testi mark{text-decoration-color:var(--acento)}
+.testi blockquote::first-letter{color:var(--acento)}
+.ini{background:linear-gradient(145deg,var(--acento2),var(--acento));color:#2a1606}
+.testi small a{color:var(--acento2)}
+.tarjeta-pasos li::before{color:var(--acento)}
+.preguntas summary::after{color:var(--acento)}
+.cinta{background:linear-gradient(90deg,#ffb067,var(--acento));color:#2a1606}
+.plan li::before,.abono li::before{border-color:var(--acento)}
+.gancho-tag,.hero-tag{border-color:rgba(242,119,12,.45)}
+.gancho-lista li::before{background:var(--acento)!important;color:#2a1606}
+/* luces cálidas detrás de clientes y del cierre */
+section.clientes::before{background:radial-gradient(420px 320px at 12% 60%,rgba(242,119,12,.22),transparent 70%),radial-gradient(380px 300px at 90% 30%,rgba(63,127,208,.3),transparent 70%)}
+section.precios::before{background:radial-gradient(380px 300px at 85% 20%,rgba(242,119,12,.18),transparent 70%),radial-gradient(400px 320px at 10% 70%,rgba(63,127,208,.3),transparent 70%)}
+.gancho{background:radial-gradient(520px 380px at 85% 85%,rgba(242,119,12,.28),transparent 70%),radial-gradient(600px 420px at 70% 40%,rgba(74,134,208,.5),transparent 70%),linear-gradient(135deg,#1d3557 0%,#24497a 60%,#2d5a96 100%)}
+.gancho-tel img{width:104%;margin:0 -4% -60px 0}
+@media (max-width:900px){.gancho-tel img{width:106%;margin:10px -3% -50px}}
+.gancho-tel img{width:116%;margin:0 -12% -60px 0}
+
+/* ===== 02/12 v3: título sin huérfana, tarjetas de un solo color y sin recuadro exterior ===== */
+.hero h1{font-size:clamp(34px,4.5vw,66px)}
+.h1-a{white-space:nowrap}
+@media (max-width:900px){.hero h1{font-size:min(9.6vw,56px)}}
+.serv{--c:#1796c2;padding:0;aspect-ratio:auto;min-height:230px;border-radius:26px;background:none;box-shadow:none;overflow:visible}
+.serv::after{display:none}
+.serv-vidrio{padding:22px 22px 20px;border-radius:26px;
+  background:
+    radial-gradient(90% 70% at 0% 0%,rgba(31,166,201,.55),transparent 65%),
+    radial-gradient(70% 60% at 100% 100%,rgba(15,90,130,.55),transparent 70%),
+    linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09)),
+    rgba(18,60,95,.55);
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 24px rgba(255,255,255,.06),0 26px 50px -30px rgba(0,0,0,.8)}
+.serv:hover,.serv.elegida{box-shadow:none}
+.serv:hover .serv-vidrio,.serv.elegida .serv-vidrio{border-color:rgba(143,220,240,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 30px 56px -26px rgba(23,150,194,.55)}
+.serv b{margin:18px 0 6px}
+.serv-pie{flex-wrap:nowrap;margin-top:auto;padding-top:14px}
+.serv-txt{margin-bottom:14px}
+.serv-pie small{font-size:11px}
+@media (max-width:760px){.serv{min-height:0}.serv b{margin-top:14px}}
+@media (max-width:400px){.gancho-tag{white-space:nowrap;font-size:11px;letter-spacing:.08em}}
+
+/* ===== Naranja nuevo #f2770c: solo en detalles (fondos, líneas, íconos); todas las letras en blanco ===== */
+:root{--acento:#f2770c;--acento2:#f2770c}
+.busca-sec,.tarjeta-pasos li::before,.preguntas summary::after,.testi small a{color:#fff}
+.testi blockquote::first-letter{color:inherit}
+.ini{background:var(--acento);color:#fff}
+.cinta{background:var(--acento);color:#fff}
+.gancho-lista li::before{color:#fff}
+.serv-pie small::before{color:#fff;filter:none}

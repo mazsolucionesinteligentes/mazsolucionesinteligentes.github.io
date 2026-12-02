@@ -35,6 +35,8 @@
   function mostrar(clave) {
     const e = EJ[clave]; if (!e) return;
     elegido = clave;
+    document.querySelectorAll(".serv").forEach((c) => c.classList.toggle("elegida", c.id === "serv-" + clave));
+    if (!$("ej-tag")) { document.querySelectorAll("[data-ej]").forEach((b) => b.classList.toggle("on", b.dataset.ej === clave)); return; }
     $("ej-tag").textContent = e[0]; $("ej-titulo").textContent = e[1]; $("ej-texto").textContent = e[2];
     $("ej-link").href = e[3]; $("ej-link").textContent = e[6]; $("ej-img-link").href = e[3];
     $("ej-img").src = IMG + e[4]; $("ej-img").alt = e[1]; $("ej-precio").textContent = e[5];
