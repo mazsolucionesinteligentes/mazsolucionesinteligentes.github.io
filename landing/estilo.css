@@ -483,3 +483,6 @@ main section.crear{max-width:none;margin-left:0;margin-right:0;min-height:clamp(
 @media (max-width:640px){.crear h2{font-size:7.2vw}}
 /* pie sin la luz naranja */
 .pie{background:radial-gradient(420px 260px at 92% 0%,rgba(143,200,245,.22),transparent 70%),linear-gradient(135deg,#1b3254,#22426c)}
+/* paneles de los clientes en oscuro */
+.testi-disp{background:radial-gradient(420px 240px at 55% 95%,rgba(143,188,240,.22),transparent 70%),linear-gradient(145deg,#0e1b30,#182b48)}
+.testi-disp.fl{background:radial-gradient(420px 240px at 55% 95%,rgba(214,180,120,.22),transparent 70%),linear-gradient(145deg,#141210,#2a2318)}
