@@ -21,14 +21,18 @@
 <script src="landing/landing.js" defer></script>
 </head>
 <body>
+<p class="banner"><span>🎁 <b>Prueba gratis con tus datos</b><span class="banner-extra"> · Precios publicados · Pagás la mitad al empezar</span></span>
+  <a href="https://wa.me/5491150196418?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%20MAZ">Pedí tu prueba →</a></p>
 <header class="barra">
-  <a href="#" class="logo"><img src="marca/maz-logo.svg" alt="MAZ Soluciones Inteligentes"></a>
-  <nav><a href="#ejemplos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+  <a href="#" class="logo"><img src="marca/maz-logo-blanco.svg" alt="MAZ Soluciones Inteligentes"></a>
+  <nav><a href="#clientes">Clientes</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
   <a class="btn chico" href="https://wa.me/5491150196418?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20MAZ%20y%20quer%C3%ADa%20consultar">Escribinos</a>
 </header>
 
 <main>
 <section class="hero">
+ <div class="hero-txt">
+  <p class="hero-tag"><i aria-hidden="true"></i>Automatización con IA · webs · tiendas online</p>
   <h1>Dejá de hacerlo a mano.<br><em>Que se haga solo.</em></h1>
   <p class="bajada">Automatizamos las tareas repetitivas de tu negocio y te hacemos la página o la tienda online.
     Lo probás con tus datos antes de pagar.</p>
@@ -47,7 +51,13 @@
     <button type="button" data-ej="web">Tener mi página</button>
     <button type="button" data-ej="tienda">Vender online</button>
   </div>
-  <p class="garantias">Prueba gratis con tus datos · Precios publicados · Pagás la mitad al empezar</p>
+ </div>
+ <div class="hero-disp">
+  <img src="landing/img/hero-dispositivos.webp" width="750" height="519" fetchpriority="high"
+       alt="Notebook con la demo que ordena los movimientos del banco y celular con la demo de presupuestos por mail">
+  <p class="flota hero-f1" aria-hidden="true"><span>⚡</span>36 movimientos ordenados<small>en segundos, sin tocar nada</small></p>
+  <p class="flota hero-f2" aria-hidden="true"><span>🤖</span>92% clasificado solo<small>lo dudoso queda marcado</small></p>
+ </div>
 </section>
 
 <section id="ejemplos" class="ejemplo" aria-live="polite">
@@ -64,24 +74,50 @@
 </section>
 
 <section id="clientes" class="clientes">
+  <p class="busca"><span class="busca-sec">// clientes</span><span class="busca-pill"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>¿Quién ya lo usa?</span><i aria-hidden="true"></i></span></p>
   <h2 class="titulo">Lo que dicen <em>nuestros clientes</em></h2>
   <div class="dos">
     <figure class="testi">
-      <a href="https://flimports.com.ar"><img src="landing/img/fl-home.jpg" alt="Tienda online de FL Imports"></a>
+      <a class="testi-disp fl" href="https://flimports.com.ar"><img src="landing/img/cliente-fl.webp" width="700" height="478" loading="lazy" alt="Tienda online de FL Imports en notebook y celular"></a>
       <blockquote>“Antes anotaba los pedidos en el celular y hacía las cuentas a mano. <mark>Ahora entro al panel y ya sé qué pedirle al proveedor y cuánto gané en el mes.</mark>”</blockquote>
       <figcaption><span class="ini">F</span><span><b>Franco</b> · FL Imports<small>Tienda online + panel · <a href="https://flimports.com.ar">flimports.com.ar</a></small></span></figcaption>
     </figure>
     <figure class="testi">
-      <a href="https://sgrepresentaciones.ar"><img src="landing/img/sg-home.jpg" alt="Página de SG Representaciones"></a>
+      <a class="testi-disp sg" href="https://sgrepresentaciones.ar"><img src="landing/img/cliente-sg.webp" width="700" height="478" loading="lazy" alt="Página de SG Representaciones en notebook y celular"></a>
       <blockquote>“Cargo un artista nuevo desde el celular, toco Publicar y ya está en la página. <mark>Los organizadores de eventos me escriben directo por WhatsApp.</mark>”</blockquote>
       <figcaption><span class="ini">A</span><span><b>Alejo</b> · SG Representaciones<small>Página web + panel · <a href="https://sgrepresentaciones.ar">sgrepresentaciones.ar</a></small></span></figcaption>
     </figure>
   </div>
 </section>
 
+<section class="gancho" aria-labelledby="gancho-titulo">
+  <div class="gancho-txt">
+    <p class="gancho-tag">Prueba gratis · sin compromiso</p>
+    <h2 id="gancho-titulo">Mirala funcionar en tu celular <em>antes de pagar.</em></h2>
+    <p class="gancho-bajada">Armamos una prueba con tus datos reales. Si te convence, arrancamos. Si no, no pagás nada.</p>
+    <ul class="gancho-lista">
+      <li>Con tus mails, tus planillas o tus productos</li>
+      <li>La ves andando, no en una presentación</li>
+      <li>Pagás la mitad recién cuando arrancamos</li>
+    </ul>
+    <div class="gancho-acciones">
+      <a class="btn blanco grande" href="https://wa.me/5491150196418?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%20MAZ">Pedí tu prueba gratis</a>
+      <a class="gancho-link" href="1-presupuestos-por-mail.html">Ver la demo →</a>
+    </div>
+  </div>
+  <div class="gancho-tel">
+    <img src="landing/img/gancho-celulares.webp" width="500" height="683" loading="lazy"
+         alt="Dos celulares con las demos: el presupuesto que se arma solo y el pedido que se carga solo">
+    <span class="gancho-piso" aria-hidden="true"></span>
+    <p class="flota flota-1" aria-hidden="true"><span>📩</span>Llegó un pedido<small>Marcos Giménez · 08:12</small></p>
+    <p class="flota flota-2" aria-hidden="true"><span>✅</span>Presupuesto listo<small>para revisar y enviar</small></p>
+  </div>
+</section>
+
 <section class="pasos">
   <div class="pasos-txt">
-    <h2 class="titulo">Andando en <em>tres pasos.</em></h2>
+    <p class="busca izq"><span class="busca-sec">// cómo trabajamos</span><span class="busca-pill"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>¿Cómo arrancamos?</span><i aria-hidden="true"></i></span></p>
+  <h2 class="titulo">Andando en <em>tres pasos.</em></h2>
     <p>Sin reuniones eternas ni programas nuevos. Todo por WhatsApp y, como mucho, una videollamada.</p>
     <a class="btn" href="https://wa.me/5491150196418?text=Hola%2C%20quiero%20empezar%20con%20MAZ">Empezar ahora</a>
   </div>
@@ -93,6 +129,7 @@
 </section>
 
 <section id="precios" class="precios">
+  <p class="busca"><span class="busca-sec">// precios</span><span class="busca-pill"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>¿Cuánto sale?</span><i aria-hidden="true"></i></span></p>
   <h2 class="titulo">Precios <em>claros.</em></h2>
   <p class="sub">Pago único, sin sorpresas. La mitad al empezar y la otra mitad cuando está andando.</p>
   <div class="planes">
@@ -163,6 +200,7 @@
 </section>
 
 <section id="preguntas" class="preguntas">
+  <p class="busca"><span class="busca-sec">// preguntas</span><span class="busca-pill"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>¿Y si no sé de computación?</span><i aria-hidden="true"></i></span></p>
   <h2 class="titulo">Preguntas <em>antes de empezar.</em></h2>
   <details><summary>¿Tengo que saber de computación?</summary><p>No. Vos seguís usando lo de siempre (tu mail, tus planillas, tu WhatsApp) y lo nuevo trabaja atrás.</p></details>
   <details><summary>¿Cómo pago?</summary><p>Transferencia o Mercado Pago. La mitad al empezar y la otra mitad cuando lo ves funcionando.</p></details>
@@ -179,8 +217,13 @@
 </main>
 
 <footer class="pie">
-  <img src="marca/maz-logo.svg" alt="MAZ Soluciones Inteligentes">
-  <p>mazsolucionesinteligentes@gmail.com · WhatsApp +54 9 11 5019-6418 · Instagram @maz_automation · Buenos Aires, Argentina</p>
+  <img src="marca/maz-logo-blanco.svg" alt="MAZ Soluciones Inteligentes">
+  <nav class="pie-botones" aria-label="Contacto">
+    <a class="btn chico" href="https://wa.me/5491150196418?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20MAZ">WhatsApp</a>
+    <a class="btn chico borde" href="mailto:mazsolucionesinteligentes@gmail.com">Mail</a>
+    <a class="btn chico borde" href="https://www.instagram.com/maz_automation/">Instagram</a>
+  </nav>
+  <p>Buenos Aires, Argentina</p>
 </footer>
 </body>
 </html>
