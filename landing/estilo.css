@@ -481,3 +481,5 @@ section.precios::before{background:radial-gradient(380px 300px at 85% 20%,rgba(1
 main section.crear{max-width:none;margin-left:0;margin-right:0;min-height:clamp(240px,24vw,360px);padding:40px clamp(14px,3vw,48px)}
 .crear h2{white-space:nowrap;font-size:min(5.2vw,72px);margin:0}
 @media (max-width:640px){.crear h2{font-size:7.2vw}}
+/* pie sin la luz naranja */
+.pie{background:radial-gradient(420px 260px at 92% 0%,rgba(143,200,245,.22),transparent 70%),linear-gradient(135deg,#1b3254,#22426c)}
