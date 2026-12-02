@@ -419,3 +419,8 @@ section.servicios::before{display:none}
 /* letras en cursiva (em de los títulos y las etiquetas "// …") en naranja */
 em,.promesas em,.busca-sec{color:var(--acento)}
 .gancho h2 em,.gancho em{color:var(--acento)}
+/* franja de prueba: "antes de pagar" celeste, luz celeste, checks blancos con tilde azul, notebook un poco más arriba */
+.gancho h2 em,.gancho em{color:#8fbcf0}
+.gancho{background:radial-gradient(520px 380px at 85% 85%,rgba(143,200,245,.28),transparent 70%),radial-gradient(600px 420px at 70% 40%,rgba(74,134,208,.5),transparent 70%),linear-gradient(135deg,#1d3557 0%,#24497a 60%,#2d5a96 100%)}
+.gancho-lista li::before{background:#fff!important;color:#2f6fd0!important}
+@media (min-width:901px){.gancho-tel img{transform:translateY(-48px)}}
