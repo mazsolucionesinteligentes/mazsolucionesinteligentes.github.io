@@ -2,244 +2,185 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAZ Soluciones Inteligentes</title>
-<meta name="description" content="Páginas web, tiendas online y automatizaciones con inteligencia artificial para pymes: presupuestos, pedidos, extractos bancarios, gastos y alertas. Mirá nuestros trabajos y probá las demostraciones.">
-<meta property="og:title" content="MAZ Soluciones Inteligentes">
-<meta property="og:description" content="Menos tareas repetitivas, más tiempo para tu negocio. Probá las demostraciones interactivas.">
-<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MAZ · Dejá de hacerlo a mano</title>
+<meta name="description" content="Automatizamos las tareas repetitivas de tu negocio y te hacemos la página o la tienda online. Precios claros y prueba gratis con tus datos.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="marca/favicon-192.png">
 <link rel="icon" type="image/svg+xml" href="marca/maz-icono.svg">
+<link rel="canonical" href="https://mazsoluciones.com.ar/">
+<meta property="og:title" content="MAZ · Dejá de hacerlo a mano">
+<meta property="og:description" content="Automatizaciones, páginas web y tiendas online para pymes. Precios publicados y prueba gratis con tus datos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mazsoluciones.com.ar/">
 <meta property="og:image" content="https://mazsoluciones.com.ar/marca/maz-vista-previa.png">
-<link rel="stylesheet" href="estilo.css">
-<style>
-  .intro { padding: 64px 0 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
-  .intro .kicker { color: var(--ink-3); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-  .intro h1 { font-size: 44px; font-weight: 700; margin: 12px 0 16px; line-height: 1.1; letter-spacing: -.025em; }
-  .intro p { font-size: 17px; color: var(--ink-2); margin: 0; max-width: 620px; }
-  .facts { display: grid; gap: 14px; border-left: 1px solid var(--line); padding-left: 28px; }
-  .facts div { font-size: 14px; color: var(--ink-2); }
-  .facts b { display: block; font-size: 15px; color: var(--ink); }
-  .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    border-top: 1px solid var(--line); padding-top: 26px; margin: 8px 0 18px; }
-  .section-title h2 { font-size: 20px; font-weight: 650; }
-  .section-title span { color: var(--ink-3); font-size: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
-  .sol {
-    display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit;
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-  .sol:hover { border-color: var(--accent-2); box-shadow: 0 6px 20px rgba(16, 24, 40, .07); }
-  .sol .top { display: flex; align-items: center; justify-content: space-between; }
-  .sol .ic { width: 40px; height: 40px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center; }
-  .sol .ic svg { width: 21px; height: 21px; }
-  .sol .n { font-size: 12px; color: var(--ink-3); font-weight: 600; letter-spacing: .06em; }
-  .sol h3 { font-size: 17px; font-weight: 650; margin-top: 4px; }
-  .sol p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .sol .for { color: var(--ink-3); font-size: 13px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
-  .sol .go { color: var(--accent-2); font-weight: 600; font-size: 14px; }
-  .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 8px;
-    border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
-  .how div { padding: 20px 22px; border-right: 1px solid var(--line); }
-  .how div:last-child { border-right: 0; }
-  .how .k { font-size: 12px; color: var(--ink-3); font-weight: 600; letter-spacing: .06em; }
-  .how b { display: block; margin: 6px 0 4px; font-size: 15px; }
-  .how span { color: var(--ink-2); font-size: 14px; }
-  .contact { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); padding: 28px 30px; }
-  .contact h2 { font-size: 22px; font-weight: 650; }
-  .contact p { margin: 4px 0 0; opacity: .85; }
-  .contact .btn { background: var(--accent-ink); color: var(--accent); }
-  .contact .btn.ghost-inv { background: transparent; color: var(--accent-ink); border-color: currentColor; }
-  .note { margin-top: 26px; color: var(--ink-3); font-size: 13px; }
-  @media (max-width: 900px) {
-    .intro { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
-    .facts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
-    .how { grid-template-columns: 1fr 1fr; }
-    .how div:nth-child(2) { border-right: 0; }
-    .how div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  }
-  @media (max-width: 600px) {
-    .intro h1 { font-size: 32px; }
-    .grid { grid-template-columns: 1fr; }
-    .how { grid-template-columns: 1fr; }
-    .how div { border-right: 0; border-bottom: 1px solid var(--line); }
-  }
-  .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-  .sol.custom { border-style: dashed; border-color: var(--accent-2); background: var(--accent-soft); }
-  .sol.custom .ic { background: var(--accent); color: var(--accent-ink); }
-  .faq { display: grid; gap: 10px; }
-  .trabajos { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
-  .trabajo { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line);
-    border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; transition: border-color .15s ease, box-shadow .15s ease; }
-  .trabajo:hover { border-color: var(--accent-2); box-shadow: 0 6px 20px rgba(16, 24, 40, .07); }
-  .trabajo .foto { aspect-ratio: 16 / 10; background: #0b111b; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .trabajo .foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .trabajo .txt { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .trabajo .tipo { font-size: 12px; color: var(--ink-3); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-  .trabajo h3 { font-size: 17px; font-weight: 650; }
-  .trabajo p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .trabajo ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
-  .trabajo .go { color: var(--accent-2); font-weight: 600; font-size: 14px; margin-top: auto; padding-top: 6px; }
-  .servicios { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
-  .servicios span { font-size: 13px; font-weight: 600; color: var(--accent); background: var(--panel); border: 1px solid var(--line);
-    border-radius: 999px; padding: 5px 11px; }
-  .trabajo.consulta { border-style: dashed; border-color: var(--accent-2); background: var(--accent-soft); }
-  .trabajo.consulta { grid-column: 1 / -1; }
-  @media (max-width: 600px) { .topbar a[href="#soluciones"] { display: none; } }
-  .trabajo.consulta .txt { padding: 26px 28px; justify-content: center; }
-  .trabajo.consulta p { max-width: 760px; }
-  .trabajo.consulta h3 { font-size: 21px; }
-  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
-  .faq summary { cursor: pointer; font-weight: 600; }
-  .faq p { margin: 8px 0 0; color: var(--ink-2); }
-</style>
+<link rel="stylesheet" href="landing/fuentes.css">
+<link rel="stylesheet" href="landing/estilo.css">
+<script src="landing/landing.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="index.html"><svg class="brand-logo" viewBox="-6 -6 341 80" role="img" aria-label="MAZ Soluciones Inteligentes"><g fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path class="lg-ink" d="M0 60 V0 L20 34 L40 0 V60 M52 60 L72 0 L92 60 M59.5 40 H84.5"/><path class="lg-acc" d="M104 0 H144 L104 60 H150"/></g><path class="lg-acc-f" d="M148 49 L163 60 L148 71 Z"/><line class="lg-div" x1="180" y1="-2" x2="180" y2="62" stroke-width="1.5"/><text class="lg-txt" x="198" y="25" font-size="21" font-weight="650">Soluciones</text><text class="lg-txt" x="198" y="53" font-size="21" font-weight="650">Inteligentes</text></svg></a>
-  <span class="spacer"></span>
-  <a class="btn ghost small" href="#trabajos">Trabajos</a>
-  <a class="btn ghost small" href="#soluciones">Ver ejemplos</a>
+<header class="barra">
+  <a href="#" class="logo"><img src="marca/maz-logo.svg" alt="MAZ Soluciones Inteligentes"></a>
+  <nav><a href="#ejemplos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn chico" href="https://wa.me/5491150196418?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20MAZ%20y%20quer%C3%ADa%20consultar">Escribinos</a>
 </header>
 
-<main class="wrap">
-  <section class="intro">
+<main>
+<section class="hero">
+  <h1>Dejá de hacerlo a mano.<br><em>Que se haga solo.</em></h1>
+  <p class="bajada">Automatizamos las tareas repetitivas de tu negocio y te hacemos la página o la tienda online.
+    Lo probás con tus datos antes de pagar.</p>
+
+  <form class="caja" id="caja" action="#" novalidate>
+    <label for="tarea" class="sr">¿Qué te gustaría dejar de hacer a mano?</label>
+    <textarea id="tarea" rows="2" maxlength="400" placeholder="Ej.: contestar los presupuestos que me piden por mail todos los días"></textarea>
+    <button type="submit" class="btn">Contanos por WhatsApp →</button>
+  </form>
+  <div class="chips" role="group" aria-label="Ejemplos de tareas">
+    <button type="button" data-ej="presupuestos" class="on">Contestar presupuestos</button>
+    <button type="button" data-ej="pedidos">Cargar pedidos</button>
+    <button type="button" data-ej="banco">Ordenar el banco</button>
+    <button type="button" data-ej="gastos">Revisar gastos</button>
+    <button type="button" data-ej="vigilar">Vigilar precios</button>
+    <button type="button" data-ej="web">Tener mi página</button>
+    <button type="button" data-ej="tienda">Vender online</button>
+  </div>
+  <p class="garantias">Prueba gratis con tus datos · Precios publicados · Pagás la mitad al empezar</p>
+</section>
+
+<section id="ejemplos" class="ejemplo" aria-live="polite">
+  <div class="ej-txt">
+    <p class="ej-tag" id="ej-tag">Automatización · Ferreterías, corralones</p>
+    <h2 id="ej-titulo">Te piden precios por mail y la respuesta se arma sola.</h2>
+    <p id="ej-texto">Lee el pedido, busca cada producto en tu lista, calcula el envío y te deja el mail listo. Vos lo revisás y tocás enviar.</p>
+    <div class="ej-acciones">
+      <a id="ej-link" class="btn" href="1-presupuestos-por-mail.html">Probalo vos</a>
+      <span id="ej-precio">Desde $ 150.000 + $ 45.000/mes</span>
+    </div>
+  </div>
+  <a id="ej-img-link" class="ej-img" href="1-presupuestos-por-mail.html"><img id="ej-img" src="landing/img/demo-1.jpg" alt="Demo de presupuestos por mail"></a>
+</section>
+
+<section id="clientes" class="clientes">
+  <h2 class="titulo">Lo que dicen <em>nuestros clientes</em></h2>
+  <div class="dos">
+    <figure class="testi">
+      <a href="https://flimports.com.ar"><img src="landing/img/fl-home.jpg" alt="Tienda online de FL Imports"></a>
+      <blockquote>“Antes anotaba los pedidos en el celular y hacía las cuentas a mano. <mark>Ahora entro al panel y ya sé qué pedirle al proveedor y cuánto gané en el mes.</mark>”</blockquote>
+      <figcaption><span class="ini">F</span><span><b>Franco</b> · FL Imports<small>Tienda online + panel · <a href="https://flimports.com.ar">flimports.com.ar</a></small></span></figcaption>
+    </figure>
+    <figure class="testi">
+      <a href="https://sgrepresentaciones.ar"><img src="landing/img/sg-home.jpg" alt="Página de SG Representaciones"></a>
+      <blockquote>“Cargo un artista nuevo desde el celular, toco Publicar y ya está en la página. <mark>Los organizadores de eventos me escriben directo por WhatsApp.</mark>”</blockquote>
+      <figcaption><span class="ini">A</span><span><b>Alejo</b> · SG Representaciones<small>Página web + panel · <a href="https://sgrepresentaciones.ar">sgrepresentaciones.ar</a></small></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pasos">
+  <div class="pasos-txt">
+    <h2 class="titulo">Andando en <em>tres pasos.</em></h2>
+    <p>Sin reuniones eternas ni programas nuevos. Todo por WhatsApp y, como mucho, una videollamada.</p>
+    <a class="btn" href="https://wa.me/5491150196418?text=Hola%2C%20quiero%20empezar%20con%20MAZ">Empezar ahora</a>
+  </div>
+  <ol class="tarjeta-pasos">
+    <li><b>Nos contás qué necesitás</b><span>Por WhatsApp, con tus palabras. Te decimos si se puede y cuánto sale.</span></li>
+    <li><b>Lo ves funcionando</b><span>Armamos una prueba con tus datos. Si no te convence, no pagás nada.</span></li>
+    <li><b>Queda andando en tus cuentas</b><span>Te lo dejamos funcionando y te acompañamos con ajustes.</span></li>
+  </ol>
+</section>
+
+<section id="precios" class="precios">
+  <h2 class="titulo">Precios <em>claros.</em></h2>
+  <p class="sub">Pago único, sin sorpresas. La mitad al empezar y la otra mitad cuando está andando.</p>
+  <div class="planes">
+    <article class="plan">
+      <h3>Página web</h3>
+      <p class="para">Para profesionales y comercios que necesitan estar en internet.</p>
+      <p class="monto">$ 150.000<small>pago único</small></p>
+      <a class="btn borde" href="https://wa.me/5491150196418?text=Hola%2C%20me%20interesa%20el%20plan%20P%C3%A1gina%20web">Quiero este</a>
+      <p class="plazo">Lista en 7 días</p>
+      <ul><li>Una página con todo lo importante</li><li>Tu dominio (.com.ar o .com)</li><li>Botón de WhatsApp con mensaje armado</li><li>Aparece en Google</li><li>Se ve perfecta en el celular</li></ul>
+    </article>
+    <article class="plan destacado">
+      <p class="cinta">Recomendado</p>
+      <h3>Web con panel</h3>
+      <p class="para">Para los que quieren actualizar su página solos, sin depender de nadie.</p>
+      <p class="monto">$ 270.000<small>pago único</small></p>
+      <a class="btn" href="https://wa.me/5491150196418?text=Hola%2C%20me%20interesa%20el%20plan%20Web%20con%20panel">Quiero este</a>
+      <p class="plazo">Lista en 15 días</p>
+      <ul><li>Todo lo de Página web, y además:</li><li>Varias secciones (servicios, equipo, galería)</li><li>Panel para cargar fotos, videos y textos</li><li>Entrada al panel con código en el celular</li><li>Como la de SG Representaciones</li></ul>
+    </article>
+    <article class="plan">
+      <h3>Tienda online</h3>
+      <p class="para">Para vender tus productos con carrito, pedidos y seguimiento.</p>
+      <p class="monto">$ 400.000<small>pago único</small></p>
+      <a class="btn borde" href="https://wa.me/5491150196418?text=Hola%2C%20me%20interesa%20el%20plan%20Tienda%20online">Quiero este</a>
+      <p class="plazo">Lista en 21 días</p>
+      <ul><li>Catálogo con filtros y buscador</li><li>Carrito y pedido por WhatsApp o con seña</li><li>Panel de pedidos, pagos y ganancia</li><li>Sin comisión de plataforma por venta</li><li>Como la de FL Imports</li></ul>
+    </article>
+  </div>
+  <article class="plan ancho">
     <div>
-      <div class="kicker">Páginas web · Tiendas online · Automatizaciones con IA · 100% a distancia</div>
-      <h1>Esa tarea que alguien hace a mano todos los días, que se haga sola.</h1>
-      <p>Contestar presupuestos, cargar pedidos, ordenar extractos del banco, revisar gastos o mirar páginas todos los días.
-        Lo dejamos funcionando sobre lo que ya usás —tu mail y tus planillas de Google—, sin programas nuevos y sin que tengas que saber de computación.
-        Y si necesitás estar en internet, te hacemos la página web o la tienda online, con tu dominio y un panel para manejarla vos.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#soluciones">Ver ejemplos</a>
-        <a class="btn ghost" href="#trabajos">Ver trabajos</a>
-        <a class="btn ghost" href="https://wa.me/5491150196418?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20MAZ%20y%20quer%C3%ADa%20consultar" target="_blank" rel="noopener">Hablar por WhatsApp</a>
-      </div>
+      <h3>Automatización</h3>
+      <p class="para">Una tarea que hoy hace alguien a mano, funcionando sola sobre tu mail y tus planillas: presupuestos, pedidos, banco, gastos o alertas.</p>
+      <ul class="en-linea"><li>Prueba gratis con tus datos</li><li>Soporte y ajustes incluidos en el abono</li><li>Cancelás cuando quieras</li></ul>
     </div>
-    <div class="facts">
-      <div><b>Nada que instalar</b>Funciona sobre tu correo y tus planillas. Ni siquiera hace falta dejar la compu prendida.</div>
-      <div><b>Lo probás antes de pagar</b>Te mostramos el resultado con tus propios datos.</div>
-      <div><b>Vos tenés el control</b>Nada sale sin que lo revises. Lo dudoso siempre pasa por una persona.</div>
-      <div><b>Tus datos son tuyos</b>Todo queda en tus cuentas. Nunca te pedimos contraseñas.</div>
+    <div class="ancho-der">
+      <p class="monto">$ 150.000<small>puesta en marcha</small></p>
+      <p class="monto chico">+ desde $ 45.000<small>por mes</small></p>
+      <a class="btn" href="https://wa.me/5491150196418?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%20una%20automatizaci%C3%B3n">Pedir la prueba gratis</a>
     </div>
-  </section>
-
-  <div class="section-title" id="trabajos"><h2>Trabajos realizados</h2><span>Páginas y sistemas que ya están funcionando</span></div>
-  <div class="trabajos">
-    <a class="trabajo" href="https://flimports.com.ar/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/trabajo-fl.jpg" alt="Tienda online de FL Imports" loading="lazy" width="1200" height="750"></div>
-      <div class="txt"><span class="tipo">Tienda online + panel + automatización</span><h3>FL Imports</h3>
-        <p>Tienda de productos importados por encargo, con su dominio.</p>
-        <ul><li>Catálogo, carrito, seña y seguimiento del pedido.</li>
-          <li>Panel con pedidos, pagos, ganancia y la lista al proveedor armada sola.</li>
-          <li>Cargador que trae el producto del proveedor, calcula el precio del día y lo compara con el mercado.</li></ul>
-        <span class="go">Ver flimports.com.ar →</span></div>
-    </a>
-    <a class="trabajo" href="https://sgrepresentaciones.ar/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/trabajo-sg.jpg" alt="Página web de SG Representaciones" loading="lazy" width="1200" height="750"></div>
-      <div class="txt"><span class="tipo">Página web + panel</span><h3>SG Representaciones</h3>
-        <p>Vitrina para un representante de grupos de cumbia de Argentina y México.</p>
-        <ul><li>Una página por artista, con fotos y videos.</li>
-          <li>Botón directo a WhatsApp con el mensaje ya escrito.</li>
-          <li>El cliente carga artistas desde su panel y toca "Publicar".</li></ul>
-        <span class="go">Ver sgrepresentaciones.ar →</span></div>
-    </a>
-    <a class="trabajo" href="https://flimports.com.ar/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/trabajo-fl-panel.jpg" alt="Panel de administración de FL Imports con datos de ejemplo" loading="lazy" width="1200" height="750"></div>
-      <div class="txt"><span class="tipo">Panel de administración</span><h3>El panel de FL Imports</h3>
-        <p>Lo que el dueño ve todos los días: qué hacer ahora, quién debe pagar, qué pedir al proveedor y cuánto ganó. (Imagen con datos de ejemplo.)</p>
-        <span class="go">Ver la tienda →</span></div>
-    </a>
-    <a class="trabajo consulta" href="https://wa.me/5491150196418?text=Hola%2C%20tengo%20un%20proyecto%20que%20no%20vi%20en%20la%20p%C3%A1gina%3A%20" target="_blank" rel="noopener">
-      <div class="txt"><span class="tipo">Soluciones a medida</span><h3>¿No viste tu caso acá? Consultanos igual.</h3>
-        <p>Contanos tu idea, tu tarea o tu proyecto, <b>por más chico que sea</b>, y te decimos si se puede, cómo lo haríamos y cuánto sale.</p>
-        <div class="servicios"><span>Páginas web</span><span>Tiendas online</span><span>Automatización de procesos</span><span>Inteligencia artificial</span><span>Alertas y reportes</span><span>A medida</span></div>
-        <span class="go">Contanos tu proyecto por WhatsApp →</span></div>
-    </a>
+  </article>
+  <div class="abonos">
+    <p class="abonos-tit"><b>Abono mensual de la automatización.</b> Elegís según cuánto la uses. Podés cambiar de plan cuando quieras.</p>
+    <div class="abonos-fila">
+      <div class="abono"><h4>Básico</h4><p class="ab-monto">$ 45.000<small>/mes</small></p>
+        <ul><li>1 automatización</li><li>Uso normal de IA incluido</li><li>Soporte por WhatsApp en días hábiles</li><li>Ajustes chicos sin cargo</li></ul></div>
+      <div class="abono"><h4>Plus</h4><p class="ab-monto consultar">Consultanos</p>
+        <ul><li>Hasta 3 automatizaciones</li><li>El triple de uso de IA</li><li>Te respondemos en el día</li><li>Un cambio grande por mes incluido</li></ul></div>
+      <div class="abono"><h4>Pro</h4><p class="ab-monto consultar">Consultanos</p>
+        <ul><li>Todas las que necesites</li><li>Uso de IA alto, sin preocuparte</li><li>Soporte prioritario</li><li>Reporte mensual de lo que hizo</li></ul></div>
+    </div>
+    <p class="ab-nota">¿Qué es el "uso de IA"? Es cuántos mails, pedidos o movimientos puede leer y resolver la automatización por mes. Para un negocio chico, el Básico alcanza.</p>
   </div>
-
-  <div class="section-title" id="soluciones" style="margin-top:44px"><h2>Algunos ejemplos</h2><span>Tocá cualquiera para probarlo vos mismo</span></div>
-
-  <div class="grid">
-    <a class="sol" href="1-presupuestos-por-mail.html">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="n">01</span></div>
-      <h3>Presupuestos automáticos por mail</h3>
-      <p>Te piden precios por mail y en minutos tenés la respuesta armada con tu lista de precios y el envío. Vos solo la revisás y tocás enviar.</p>
-      <div class="for">Ferreterías · Corralones · Distribuidoras</div>
-      <span class="go">Probar el ejemplo →</span>
-    </a>
-    <a class="sol" href="2-pedido-aprobado.html">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="m9 13 2 2 4-4"/></svg></span><span class="n">02</span></div>
-      <h3>Del “sí” del cliente al pedido cargado</h3>
-      <p>El cliente responde “dale” y el pedido queda anotado solo, con sus cambios y la fecha de entrega. Si pregunta algo, te avisa a vos.</p>
-      <div class="for">Mayoristas · Proveedores gastronómicos</div>
-      <span class="go">Probar el ejemplo →</span>
-    </a>
-    <a class="sol" href="3-movimientos-bancarios.html">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="m12 3 9 5H3l9-5Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg></span><span class="n">03</span></div>
-      <h3>Movimientos bancarios ordenados</h3>
-      <p>Pegás el extracto del banco y queda ordenado por categoría, con el resumen del mes. Lo corregís una vez y aprende.</p>
-      <div class="for">Estudios contables · Administraciones</div>
-      <span class="go">Probar el ejemplo →</span>
-    </a>
-    <a class="sol" href="4-auditoria-suscripciones.html">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/><path d="M11 8.5v5M8.5 11h5"/></svg></span><span class="n">04</span></div>
-      <h3>Auditoría de gastos y suscripciones</h3>
-      <p>Encuentra lo que te cobran todos los meses, lo que está repetido y lo que aumentó, y te dice cuánto podés ahorrar por año.</p>
-      <div class="for">Estudios · Oficinas · Cualquier pyme</div>
-      <span class="go">Probar el ejemplo →</span>
-    </a>
-    <a class="sol" href="5-vigilar-web.html">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="n">05</span></div>
-      <h3>Monitoreo de páginas y alertas</h3>
-      <p>Mira por vos la lista del mayorista o un portal de licitaciones, y te avisa al celular solo cuando cambia algo que te importa.</p>
-      <div class="for">Comercios · Licitaciones · Inmobiliarias</div>
-      <span class="go">Probar el ejemplo →</span>
-    </a>
-    <a class="sol custom" href="https://wa.me/5491150196418?text=Hola%2C%20tengo%20otra%20tarea%20repetitiva%20que%20quiero%20dejar%20de%20hacer%20a%20mano%3A%20" target="_blank" rel="noopener">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="n">06</span></div>
-      <h3>¿Tu tarea es otra? También la hacemos</h3>
-      <p>Si en tu negocio hay algo que alguien repite todos los días —copiar datos de un lado a otro, mandar los mismos mails, armar el mismo informe—, contanos. Lo charlamos sin compromiso y te decimos si se puede automatizar y cuánto saldría.</p>
-      <div class="for">A medida · Para cualquier rubro</div>
-      <span class="go">Contanos tu caso por WhatsApp →</span>
-    </a>
+  <div class="dudas-plan">
+    <p><b>¿No sabés cuál te sirve?</b> Contanos qué hace tu negocio y te recomendamos uno. Si no es para vos, te lo decimos.</p>
+    <a href="https://wa.me/5491150196418?text=Hola%2C%20no%20s%C3%A9%20qu%C3%A9%20plan%20me%20sirve.%20Mi%20negocio%20es%3A%20">Ayudame a elegir →</a>
   </div>
+  <p class="letra">Precios en pesos, vigentes en diciembre de 2026. El dominio lo pagás vos a tu nombre (queda tuyo). Mantenimiento de la web opcional: $ 35.000 por mes.</p>
+</section>
 
-  <div class="section-title" style="margin-top:44px"><h2>Cómo trabajamos</h2><span>Todo a distancia: WhatsApp, mail y como mucho una videollamada</span></div>
-  <section class="how">
-    <div><span class="k">PASO 1</span><b>Charla</b><span>Nos contás por WhatsApp qué tarea te consume más tiempo. Sin compromiso.</span></div>
-    <div><span class="k">PASO 2</span><b>Prueba con tus datos</b><span>Ves el resultado funcionando antes de tomar cualquier decisión.</span></div>
-    <div><span class="k">PASO 3</span><b>Puesta en marcha</b><span>Lo dejamos funcionando en una videollamada corta, sobre tus herramientas.</span></div>
-    <div><span class="k">PASO 4</span><b>Seguimiento</b><span>Mantenimiento, ajustes y soporte mensual para que siga funcionando.</span></div>
-  </section>
+<section class="promesas">
+  <h2 class="titulo">Tres cosas que <em>no negociamos.</em></h2>
+  <div class="tres">
+    <div><b>Nunca te pedimos contraseñas.</b><p>Las cargás vos. Ni las vemos ni las guardamos.</p></div>
+    <div><b>Todo queda a tu nombre.</b><p>Tu dominio, tus planillas, tus datos. Si un día te vas, te llevás todo.</p></div>
+    <div><b>Nada sale sin tu OK.</b><p>Lo que la automatización no entiende, no lo inventa: te lo marca para que lo veas vos.</p></div>
+  </div>
+</section>
 
-  <div class="section-title" style="margin-top:44px"><h2>Preguntas frecuentes</h2><span>Lo que casi todos nos preguntan</span></div>
-  <section class="faq">
-    <details><summary>¿Tengo que instalar algún programa?</summary><p>No. Funciona sobre tu cuenta de Google (Gmail y planillas) o directamente en el navegador. No hace falta dejar la computadora prendida.</p></details>
-    <details><summary>¿Qué pasa con mis datos?</summary><p>Quedan en tus cuentas. No te pedimos contraseñas ni claves del banco, y en las soluciones con datos sensibles (bancos, tarjetas) la información nunca pasa por nosotros.</p></details>
-    <details><summary>¿Y si se equivoca?</summary><p>Lo que no entiende no lo inventa: te lo marca para que lo veas vos. En los presupuestos, nada se envía sin que lo revises.</p></details>
-    <details><summary>No sé mucho de computación, ¿puedo usarlo igual?</summary><p>Sí. Lo dejamos andando nosotros y te queda funcionando solo. Te explicamos lo poco que tenés que hacer, paso a paso.</p></details>
-    <details><summary>¿Cuánto cuesta?</summary><p>Depende de la solución. Siempre es un precio fijo, sin sorpresas, y lo ves funcionando con tus datos antes de decidir.</p></details>
-    <details><summary>¿También hacen páginas web y tiendas online?</summary><p>Sí. Vitrinas para mostrar lo que hacés o tiendas para vender, con tu dominio, rápidas en el celular y con un panel para que cargues todo vos. Mirá los trabajos de arriba.</p></details>
-    <details><summary>¿Trabajan en todo el país?</summary><p>Sí: todo se hace a distancia, por WhatsApp, mail y videollamada.</p></details>
-  </section>
+<section id="preguntas" class="preguntas">
+  <h2 class="titulo">Preguntas <em>antes de empezar.</em></h2>
+  <details><summary>¿Tengo que saber de computación?</summary><p>No. Vos seguís usando lo de siempre (tu mail, tus planillas, tu WhatsApp) y lo nuevo trabaja atrás.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Transferencia o Mercado Pago. La mitad al empezar y la otra mitad cuando lo ves funcionando.</p></details>
+  <details><summary>¿Qué pasa si no me gusta la prueba?</summary><p>No pagás nada. La prueba de automatización es gratis y sin compromiso.</p></details>
+  <details><summary>¿Hay que pagar algo todos los meses?</summary><p>En las páginas y tiendas, solo el dominio (lo pagás vos y queda tuyo). El mantenimiento es opcional. Las automatizaciones tienen un abono que incluye soporte y ajustes.</p></details>
+  <details><summary>¿Trabajan fuera de Buenos Aires?</summary><p>Sí, todo es a distancia. Trabajamos con negocios de todo el país.</p></details>
+</section>
 
-  <section class="contact">
-    <div><h2>¿Qué tarea te gustaría dejar de hacer a mano?</h2><p>Contanos y te mostramos cómo quedaría en tu negocio.</p></div>
-    <div class="row">
-      <a class="btn wa" href="https://wa.me/5491150196418?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20MAZ%20Soluciones%20Inteligentes%20y%20quer%C3%ADa%20consultar%20por" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.5A8.5 8.5 0 1 1 7.5 19.35Z"/></svg>Escribinos por WhatsApp</a>
-      <a class="btn ghost-inv" href="mailto:hola@mazsoluciones.com.ar?subject=Consulta%20-%20MAZ%20Soluciones%20Inteligentes">Enviar un mail</a>
-      <a class="btn ghost-inv" href="https://www.instagram.com/maz_automation/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@maz_automation</a>
-    </div>
-  </section>
-
-  <p class="note">Los ejemplos usan datos inventados y funcionan sin conexión a internet: podés probarlos tranquilo.</p>
+<section class="cierre">
+  <h2>¿Qué te gustaría<br><em>dejar de hacer a mano?</em></h2>
+  <a class="btn grande" href="https://wa.me/5491150196418?text=Hola%2C%20me%20gustar%C3%ADa%20dejar%20de%20hacer%20a%20mano%3A%20">Contanos por WhatsApp</a>
+  <p>Te responde una persona, no un robot.</p>
+</section>
 </main>
+
+<footer class="pie">
+  <img src="marca/maz-logo.svg" alt="MAZ Soluciones Inteligentes">
+  <p>mazsolucionesinteligentes@gmail.com · WhatsApp +54 9 11 5019-6418 · Instagram @maz_automation · Buenos Aires, Argentina</p>
+</footer>
 </body>
 </html>
