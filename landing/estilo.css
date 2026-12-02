@@ -467,3 +467,17 @@ section.precios::before{background:radial-gradient(380px 300px at 85% 20%,rgba(1
 .crear em{color:var(--acento)}
 .crear p{font-size:19px;color:#e3ebf6;margin:0 0 30px}
 .pie{margin-top:clamp(28px,4vw,48px)}
+/* pie: mismo diseño, más chico y de borde a borde */
+.pie{max-width:none;width:100%;margin:clamp(24px,3vw,40px) 0 0;border-radius:0;border-width:1px 0 0;
+  padding:14px clamp(18px,4vw,48px);box-shadow:none}
+.pie-izq{flex-direction:row;align-items:center;gap:16px}
+.pie img{height:24px}
+.pie .pie-lema{font-size:13.5px;margin:0}
+.pie-iconos a{width:34px;height:34px}
+.pie-iconos svg{width:17px;height:17px}
+.pie p{font-size:13px}
+@media (max-width:560px){.pie{padding:16px 18px}.pie-izq{flex-direction:column;gap:6px}}
+/* banner de una sola línea, una sección más arriba (antes del cierre) */
+main section.crear{max-width:none;margin-left:0;margin-right:0;min-height:clamp(240px,24vw,360px);padding:40px clamp(14px,3vw,48px)}
+.crear h2{white-space:nowrap;font-size:min(5.2vw,72px);margin:0}
+@media (max-width:640px){.crear h2{font-size:7.2vw}}
