@@ -413,3 +413,9 @@ section.precios::before{background:radial-gradient(380px 300px at 85% 20%,rgba(2
 .cinta{background:var(--acento);color:#fff}
 .gancho-lista li::before{color:#fff}
 .serv-pie small::before{color:#fff;filter:none}
+/* notebook de la franja centrada en compu; sin luces detrás de las tarjetas de servicios */
+@media (min-width:901px){.gancho-tel{align-self:center}.gancho-tel img{margin:0 -12% 0 0}.gancho-piso{display:none}}
+section.servicios::before{display:none}
+/* letras en cursiva (em de los títulos y las etiquetas "// …") en naranja */
+em,.promesas em,.busca-sec{color:var(--acento)}
+.gancho h2 em,.gancho em{color:var(--acento)}
