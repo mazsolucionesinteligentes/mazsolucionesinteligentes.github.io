@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mazsoluciones.com.ar/</loc></url>
-  <url><loc>https://mazsoluciones.com.ar/1-presupuestos-por-mail.html</loc></url>
-  <url><loc>https://mazsoluciones.com.ar/2-pedido-aprobado.html</loc></url>
-  <url><loc>https://mazsoluciones.com.ar/3-movimientos-bancarios.html</loc></url>
-  <url><loc>https://mazsoluciones.com.ar/4-auditoria-suscripciones.html</loc></url>
-  <url><loc>https://mazsoluciones.com.ar/5-vigilar-web.html</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/presupuestos-por-mail/</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/carga-de-pedidos/</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/banco-ordenado/</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/control-de-gastos/</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/vigilar-precios/</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/gestion-del-negocio/</loc></url>
+  <url><loc>https://mazsoluciones.com.ar/demos/turnos-online/</loc></url>
 </urlset>
