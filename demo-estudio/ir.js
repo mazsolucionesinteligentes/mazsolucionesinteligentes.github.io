@@ -1,1 +1,1 @@
-location.replace('/' + location.hash);
+location.replace('/');
