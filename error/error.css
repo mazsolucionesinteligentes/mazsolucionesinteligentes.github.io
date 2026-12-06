@@ -1,0 +1,37 @@
+/* Página de error de Studio malu. Para cambiar el dibujo de Wiz, reemplazar error/wiz.svg */
+@font-face{font-family:P;src:url(poppins-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:H;src:url(hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--t:#16233a;--n:#e86300;--c:#f6f1e9}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--c);color:var(--t);font:500 18px/1.5 H,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;
+  background-image:radial-gradient(rgba(22,35,58,.09) 1.2px,transparent 1.2px);background-size:26px 26px}
+.barra{padding:28px clamp(20px,5vw,56px)}
+.barra img{height:34px;display:block}
+main{flex:1;display:grid;place-items:center;padding:20px clamp(20px,5vw,56px) 40px}
+.escena{display:grid;grid-template-columns:auto auto;align-items:center;gap:clamp(16px,4vw,56px);max-width:980px}
+.wiz{position:relative}
+.wiz img{width:clamp(200px,26vw,320px);display:block;transform:rotate(-6deg);filter:drop-shadow(0 26px 30px rgba(22,35,58,.22));
+  animation:saluda 3.2s ease-in-out infinite}
+@keyframes saluda{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.wiz img{animation:none}}
+.codigo{font:600 15px/1 P;letter-spacing:.14em;color:var(--n);text-transform:uppercase}
+.globo{position:relative;background:#fff;border-radius:28px;padding:30px 34px;margin-top:16px;max-width:520px;
+  box-shadow:0 30px 60px -38px rgba(22,35,58,.55)}
+.globo::before{content:"";position:absolute;left:-14px;top:46px;width:30px;height:30px;background:#fff;transform:rotate(45deg);border-radius:6px}
+h1{font:600 clamp(34px,5vw,54px)/1.2 P;letter-spacing:-.04em;text-wrap:balance}
+h1 span{background:var(--n);color:#fff;border-radius:14px;padding:0 .18em .04em;white-space:nowrap;line-height:1}
+.globo p{margin-top:14px;font-size:clamp(17px,1.8vw,20px);color:rgba(22,35,58,.75)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--t);color:#fff;text-decoration:none;font:600 16px P;
+  padding:14px 24px;border-radius:99px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--n);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+.btn.borde{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px rgba(22,35,58,.2)}
+.btn.borde:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--t)}
+.pie{padding:24px;text-align:center;font-size:14px;color:rgba(22,35,58,.55)}
+@media (max-width:720px){
+  .escena{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .globo{margin-top:26px}.globo::before{left:50%;top:-12px;margin-left:-15px}
+  .acciones{justify-content:center}
+}
