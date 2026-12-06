@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /panel/
-Sitemap: https://mazsoluciones.com.ar/sitemap.xml
+Sitemap: https://studiomalu.com.ar/sitemap.xml

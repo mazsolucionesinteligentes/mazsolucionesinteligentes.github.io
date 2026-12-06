@@ -23,7 +23,7 @@
       D + "5-vigilar-web.html", "demo-5.jpg", "Desde $ 150.000 + $ 45.000/mes", "Probalo vos", "vigilar precios de una página"],
     web: ["Página web · Profesionales, comercios", "Tu página, con tu dominio, lista en una semana.",
       "Una página clara, que se ve bien en el celular y lleva a WhatsApp con un toque. Con panel, la actualizás vos.",
-      "https://mazsoluciones.com.ar/demo-sg/", "sg-home.jpg", "Desde $ 170.000, pago único", "Ver un ejemplo", "tener mi página web"],
+      "https://studiomalu.com.ar/demo-sg/", "sg-home.jpg", "Desde $ 170.000, pago único", "Ver un ejemplo", "tener mi página web"],
     tienda: ["Tienda online · Marcas, importadores", "Vendé online sin pagarle comisión a una plataforma.",
       "Catálogo, carrito, pedidos con seña y un panel que te dice qué pedir y cuánto ganaste.",
       "https://flimports.com.ar", "fl-home.jpg", "Desde $ 450.000, pago único", "Ver un ejemplo", "vender online con una tienda"],
