@@ -2,8 +2,7 @@
   var S = window.SM, h = '', R = S.portfolios.rubros;
   h += '<section id="redes" class="sm v3">' +
     '<div class="sm-sep" aria-hidden="true">' +
-      '<svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C 150 0, 300 60, 450 30 S 750 0, 900 30 S 1100 55, 1200 30"/></svg>' +
-      '<span class="sm-sep-pill"><i></i>Y además</span>' +
+      '<svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 C 150 0, 300 40, 450 20 S 750 0, 900 20 S 1100 38, 1200 20"/></svg>' +
     '</div>' +
     '<div class="sm-wrap"><div class="sm-caja">';
   h += '<span class="sm-ceja">Nuevo en el estudio</span><h2>Redes, mails y portfolios.<br><span class="sm-resalte">De eso nos ocupamos.</span></h2>' +
