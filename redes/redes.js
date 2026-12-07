@@ -1,32 +1,51 @@
 (function () {
-  var S = window.SM, h = '';
-  h += '<section id="redes" class="sm v1"><div class="sm-wrap">';
-  h += '<div class="sm-cabeza"><div><span class="sm-ceja">Nuevo · Redes sociales</span>' +
-       '<h2 style-x>Tus redes, al día.<br><span class="sm-resalte">Sin que lo pienses.</span></h2>' +
-       '<p class="sm-sub">Diseñamos, publicamos y respondemos en Instagram, Facebook, TikTok y las que uses. Vos aprobás el calendario y listo.</p></div>' +
-       S.equipo(true) + '</div>';
-  h += '<div class="sm-paquetes">';
+  var S = window.SM, h = '', R = S.portfolios.rubros;
+  h += '<section id="redes" class="sm v3"><div class="sm-wrap"><div class="sm-caja">';
+  h += '<span class="sm-ceja">Nuevo en el estudio</span><h2>Redes, mails y portfolios.<br><span class="sm-resalte">De eso nos ocupamos.</span></h2>' +
+       '<p class="sm-sub">Community Manager para tus redes, mailing que sale solo y páginas para mostrar tu trabajo.</p>';
+  h += '<div class="sm-tabs" role="tablist" aria-label="Servicios de redes">' +
+       '<button role="tab" aria-selected="true" aria-controls="sm-p1" id="sm-t1">Redes sociales</button>' +
+       '<button role="tab" aria-selected="false" aria-controls="sm-p2" id="sm-t2" tabindex="-1">Mailing</button>' +
+       '<button role="tab" aria-selected="false" aria-controls="sm-p3" id="sm-t3" tabindex="-1">Portfolios</button></div>';
+  h += '<div class="sm-panel" role="tabpanel" id="sm-p1" aria-labelledby="sm-t1"><div class="sm-paquetes">';
   S.paquetes.forEach(function (p) {
-    h += '<article class="sm-paq' + (p.top ? ' sm-paq--top' : '') + '">' + (p.top ? '<span class="sm-paq-etq">El más elegido</span>' : '') +
-      '<h3>' + p.nombre + '</h3><p class="sm-paq-para">' + p.para + '</p>' +
-      '<p class="sm-num">' + p.precio + ' <small>/mes</small></p><p class="sm-paq-redes">' + p.redes + '</p>' +
+    h += '<article class="sm-paq' + (p.top ? ' sm-paq--top' : '') + '"><div class="sm-paq-big"><span class="sm-num">' + (p.posts + p.reels) + '</span><span>publicaciones<br>al mes</span></div>' +
+      '<h3>' + p.nombre + '</h3><p class="sm-redes">' + p.redes + '</p>' +
       '<ul class="sm-ok">' + p.items.map(function (i) { return '<li>' + S.check + i + '</li>'; }).join('') + '</ul>' +
-      '<a class="sm-btn ' + (p.top ? 'sm-btn--naranja' : 'sm-btn--tinta') + '" href="' + S.wa('Hola, me interesa el plan ' + p.nombre + ' de redes') + '">Quiero este</a></article>';
+      '<div class="sm-paq-pie"><b>' + p.precio + '<small>por mes</small></b><a class="sm-btn ' + (p.top ? 'sm-btn--naranja' : 'sm-btn--tinta') + '" href="' + S.wa('Hola, me interesa el plan ' + p.nombre + ' de redes') + '">Quiero este</a></div></article>';
   });
-  h += '</div>';
-  h += '<div class="sm-mail"><div><h3>Mailing que sale solo</h3><p>Un bot manda los mails por vos y nuestro CM lo maneja. <b>Desde ' + S.mailing.precio.replace('desde ', '') + '.</b></p></div>' +
-       '<div class="sm-flujo">' + S.mailing.pasos.map(function (p) { return '<span>' + p + '</span>'; }).join('<em>→</em>') + '</div>' +
-       '<a class="sm-btn sm-btn--tinta" href="' + S.wa('Hola, me interesa el mailing automático') + '">Sumarlo</a></div>';
-  h += '<div class="sm-port"><div class="sm-port-txt"><span class="sm-ceja">Portfolios</span>' +
-       '<h2>Tu trabajo,<br>mostrado <span class="sm-resalte">como merece.</span></h2>' +
-       '<p class="sm-sub">Páginas de presentación estilo Behance para quien vive de su imagen: modelos, estudios de tatuaje, actores, fotógrafos.</p>' +
-       '<p class="sm-precio">Pago único ' + S.portfolios.precio + '</p>' +
-       '<a class="sm-btn sm-btn--tinta" href="' + S.wa('Hola, quiero un portfolio') + '">Quiero mi portfolio</a></div><div class="sm-rubros">';
-  S.portfolios.rubros.forEach(function (r) {
-    h += '<article class="sm-rubro">' + S.galeria(r.tono, r.id === 'actores') + '<div class="sm-rubro-pie"><h3>' + r.nombre + '</h3><p>' + r.bajada + '</p></div></article>';
+  h += '</div></div>';
+  h += '<div class="sm-panel" role="tabpanel" id="sm-p2" aria-labelledby="sm-t2" hidden><div class="sm-mailbox"><div><h3>Mailing que sale solo.</h3>' +
+       '<p>Un bot manda los mails en el momento justo y nuestro Community Manager arma los textos y mira qué funciona. Vos no tocás nada.</p>' +
+       '<p><b>' + S.mailing.precio + '</b> · incluido en Marca completa</p>' +
+       '<a class="sm-btn sm-btn--tinta" href="' + S.wa('Hola, me interesa el mailing automático') + '">Quiero sumarlo</a></div>' +
+       '<div class="sm-pasos">' + S.mailing.pasos.map(function (p) { return '<div>' + p + '</div>'; }).join('') + '</div></div></div>';
+  h += '<div class="sm-panel" role="tabpanel" id="sm-p3" aria-labelledby="sm-t3" hidden><div class="sm-portbox"><div class="sm-rub-lista" role="tablist" aria-label="Rubros">';
+  R.forEach(function (r, i) { h += '<button role="tab" data-r="' + i + '" aria-selected="' + (i ? 'false' : 'true') + '"><b>' + r.nombre + '</b><span>' + r.bajada + '</span></button>'; });
+  h += '<p class="sm-precio">Pago único ' + S.portfolios.precio + '</p></div>' +
+       '<div class="sm-nav"><div class="sm-nav-barra"><i></i><i></i><i></i><span class="sm-url"></span></div><div class="sm-nav-cuerpo"></div></div></div></div>';
+  h += '<div class="sm-abajo">' + S.equipo(true) + '<a class="sm-btn sm-btn--tinta" href="' + S.wa('Hola, quiero info de redes y portfolios') + '">Escribinos</a></div>';
+  h += '</div></div></section>';
+  S.montar(h, function (raiz) {
+    var tabs = raiz.querySelectorAll('.sm-tabs [role=tab]');
+    function elegir(t) {
+      tabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; raiz.querySelector('#' + b.getAttribute('aria-controls')).hidden = !on; });
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { elegir(b); });
+      b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); elegir(n); } });
+    });
+    var cuerpo = raiz.querySelector('.sm-nav-cuerpo'), url = raiz.querySelector('.sm-url');
+    function rubro(i) {
+      var r = R[i], oscuro = i === 1;
+      raiz.querySelectorAll('.sm-rub-lista [role=tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-r') == i); });
+      url.textContent = r.titulo.toLowerCase().replace(/[^a-z]+/g, '') + '.com.ar';
+      cuerpo.innerHTML = '<h3>' + r.titulo + '</h3><p>' + r.sub + '</p>' + S.galeria(r.tono, i === 2) +
+        '<div class="sm-nav-puntos">' + r.puntos.map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>';
+      cuerpo.style.background = oscuro ? '#141416' : '#fff'; cuerpo.style.color = oscuro ? '#f2ede6' : '#16233a';
+      S.pintar(cuerpo);
+    }
+    raiz.querySelectorAll('.sm-rub-lista [role=tab]').forEach(function (b) { b.addEventListener('click', function () { rubro(+b.getAttribute('data-r')); }); });
+    rubro(0);
   });
-  h += '<div class="sm-ya"><img src="img/trabajo-sg.jpg" alt="Web de SG Representaciones"><p><b>Ya hicimos uno:</b> SG Representaciones muestra a sus artistas con fotos y videos.</p>' +
-       '<a class="sm-btn sm-btn--blanco" href="https://sgrepresentaciones.com" target="_blank" rel="noopener">Verlo →</a></div>';
-  h += '</div></div></div></section>';
-  S.montar(h.replace(' style-x', ''), S.pintar);
 })();
