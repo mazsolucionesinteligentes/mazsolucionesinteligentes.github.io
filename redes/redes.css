@@ -224,3 +224,5 @@
 .sm-desliza{display:none;margin-top:4rem;font-size:.85rem;color:rgba(255,255,255,.5)}
 .v2 .sm-desliza+.sm-tabla{margin-top:.6rem}
 .v3 .sm-caja>*{position:relative;z-index:1}
+
+#redes{scroll-margin-top:96px}
