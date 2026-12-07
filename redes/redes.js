@@ -1,6 +1,11 @@
 (function () {
   var S = window.SM, h = '', R = S.portfolios.rubros;
-  h += '<section id="redes" class="sm v3"><div class="sm-wrap"><div class="sm-caja">';
+  h += '<section id="redes" class="sm v3">' +
+    '<div class="sm-sep" aria-hidden="true">' +
+      '<svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C 150 0, 300 60, 450 30 S 750 0, 900 30 S 1100 55, 1200 30"/></svg>' +
+      '<span class="sm-sep-pill"><i></i>Y además</span>' +
+    '</div>' +
+    '<div class="sm-wrap"><div class="sm-caja">';
   h += '<span class="sm-ceja">Nuevo en el estudio</span><h2>Redes, mails y portfolios.<br><span class="sm-resalte">De eso nos ocupamos.</span></h2>' +
        '<p class="sm-sub">Community Manager para tus redes, mailing que sale solo y páginas para mostrar tu trabajo.</p>';
   h += '<div class="sm-tabs" role="tablist" aria-label="Servicios de redes">' +
