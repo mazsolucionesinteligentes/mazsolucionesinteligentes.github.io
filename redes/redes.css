@@ -187,6 +187,7 @@
 .v3 .sm-nav-cuerpo .sm-galeria{grid-auto-rows:2.6rem}
 .v3 .sm-nav-puntos{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 .v3 .sm-nav-puntos span{font-size:.78rem;font-weight:600;border-radius:999px;padding:.3rem .7rem;background:rgba(127,127,127,.15)}
+@media (min-width:600px){.v3 .sm-nav-puntos{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));align-items:stretch}.v3 .sm-nav-puntos span{display:flex;align-items:center;border-radius:12px;line-height:1.25}}
 .v3 .sm-abajo{margin-top:2.2rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;position:relative;z-index:1}
 .v3 .sm-abajo .sm-quienes{color:rgba(22,35,58,.75)}
 .v3 .sm-abajo .sm-quienes b{color:var(--tinta)}

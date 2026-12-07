@@ -19,7 +19,7 @@ window.SM = {
   portfolios: {
     precio: 'desde $250.000',
     rubros: [
-      { id: 'modelos', nombre: 'Modelos', bajada: 'Tu book online, para mandar a agencias con un link.', puntos: ['Book de fotos por sesión', 'Medidas y datos para castings', 'Botón para contratarte'], tono: ['#d9c7b8', '#a8907f', '#6f5d52', '#e8dcd0', '#8b7466'], titulo: 'Valentina R.', sub: 'Modelo · Buenos Aires' },
+      { id: 'modelos', nombre: 'Modelos', bajada: 'Tu book online, para mandar a agencias con un link.', puntos: ['Book por sesión', 'Medidas para castings', 'Botón para contratarte'], tono: ['#d9c7b8', '#a8907f', '#6f5d52', '#e8dcd0', '#8b7466'], titulo: 'Valentina R.', sub: 'Modelo · Buenos Aires' },
       { id: 'tatuajes', nombre: 'Estudios de tatuaje', bajada: 'Tus trabajos ordenados por estilo, y turnos por WhatsApp.', puntos: ['Galería por estilo y artista', 'Flashes disponibles', 'Turnos y seña por WhatsApp'], tono: ['#1d1d1f', '#3a3a3c', '#5b2a1e', '#2b2b2e', '#7a3b26'], titulo: 'Tinta Norte', sub: 'Estudio de tatuajes' },
       { id: 'actores', nombre: 'Actores', bajada: 'Tu reel, tus trabajos y tu CV en una página de presentación.', puntos: ['Reel y videos destacados', 'CV y trabajos', 'Contacto de tu representante'], tono: ['#24324a', '#3c4f6e', '#c08a3e', '#1a2436', '#5d7091'], titulo: 'Tomás Herrera', sub: 'Actor · Teatro y TV' }
     ]
