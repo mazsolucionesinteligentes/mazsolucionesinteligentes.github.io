@@ -1,9 +1,5 @@
 (function () {
   var S = window.SM, h = '', R = S.portfolios.rubros;
-  // la línea punteada va entre Servicios y Precios; el bloque de Redes, debajo de Precios
-  S.sep = '<div class="sm v3 sm-sep-bloque" aria-hidden="true"><div class="sm-sep">' +
-      '<svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 C 150 0, 300 40, 450 20 S 750 0, 900 20 S 1100 38, 1200 20"/></svg>' +
-    '</div></div>';
   h += '<section id="redes" class="sm v3">' +
     '<div class="sm-wrap"><div class="sm-caja">';
   h += '<span class="sm-ceja">Nuevo en el estudio</span><h2>Redes, mails y portfolios.<br><span class="sm-resalte">De eso nos ocupamos.</span></h2>' +
