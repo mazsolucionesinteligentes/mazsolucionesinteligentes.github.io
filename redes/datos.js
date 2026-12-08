@@ -30,11 +30,12 @@ window.SM = {
 window.SM.montar = function (html, alListo) {
   var n = 0;
   var t = setInterval(function () {
-    var s = document.getElementById('servicios');
-    if (!s && ++n < 100) return;
+    var s = document.getElementById('servicios'), p = document.getElementById('precios');
+    if ((!s || !p) && ++n < 100) return;
     clearInterval(t);
     if (!s || document.getElementById('redes')) return;
-    s.insertAdjacentHTML('afterend', html);
+    if (window.SM.sep) s.insertAdjacentHTML('afterend', window.SM.sep);
+    (p || s).insertAdjacentHTML('afterend', html);
     var link = Array.prototype.find.call(document.querySelectorAll('header a'), function (a) { return /Equipo/.test(a.textContent); });
     if (link && !document.querySelector('header a[href="#redes"]')) {
       var nuevo = link.cloneNode(true); nuevo.textContent = 'Redes'; nuevo.setAttribute('href', '#redes');

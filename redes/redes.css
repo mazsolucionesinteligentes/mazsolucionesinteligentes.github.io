@@ -232,4 +232,16 @@
 .sm-sep{max-width:72rem;margin:-40px auto 0;padding:0 1.5rem;height:40px}
 .sm-sep svg{display:block;width:100%;height:40px;overflow:visible}
 .sm-sep path{fill:none;stroke:#e86300;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 12;vector-effect:non-scaling-stroke}
-.sm.v3 .sm-sep + .sm-wrap{padding-top:50px}
+.sm-sep-bloque{background:var(--crema);padding-bottom:64px}
+.sm-sep-bloque .sm-sep{margin-top:-40px}
+
+/* Redes, mails y portfolios en bloque crema (07/12/2026): va debajo de Precios */
+.v3 .sm-caja{background:#ede3d3;box-shadow:inset 0 0 0 1px rgba(22,35,58,.06)}
+.v3 .sm-caja::after{display:none}
+.v3 .sm-caja .sm-ceja{background:#fff}
+.v3 .sm-caja .sm-ceja::before{background:var(--naranja)}
+.v3 .sm-caja h2 .sm-resalte{background:var(--naranja)}
+.v3 .sm-paq,.v3 .sm-mailbox,.v3 .sm-portbox{background:#fff}
+.v3 .sm-mailbox .sm-pasos div{background:var(--crema)}
+.v3 .sm-portbox .sm-rub-lista button:not([aria-selected="true"]){background:var(--crema)}
+.v3 .sm-paq.sm-paq--top{background:var(--tinta);color:#fff}
